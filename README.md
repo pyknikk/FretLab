@@ -1,6 +1,6 @@
 # FretLab
 
-FretLab is a single-page guitar + music theory app with 10 integrated tools:
+FretLab is a single-page guitar + music theory studio with 10 integrated tools:
 
 1. Fretboard trainer game
 2. Chord progression builder + explainer
@@ -13,38 +13,39 @@ FretLab is a single-page guitar + music theory app with 10 integrated tools:
 9. Chord-to-scale recommender
 10. Rhythm reading + groove trainer
 
-## Run locally
+## Getting started
 
-Open `/Users/pyknikk/Documents/New project/index.html` in a browser.
+### Option A: Open directly
+Open `index.html` in any modern browser.
 
-Recommended local server:
+### Option B: Run a local server (recommended)
+From the project root:
 
 ```bash
-cd /Users/pyknikk/Documents/New\ project
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080`.
+Then open [http://localhost:8080](http://localhost:8080).
+
+## Scripts
+
+```bash
+npm run check
+npm run test
+```
 
 ## Project structure
 
-- `index.html` UI layout and app panels
-- `styles.css` visual design + responsive behavior + accessibility styles
-- `app.js` feature orchestration and UI behavior
-- `js/core/constants.js` musical constants and static mappings
-- `js/core/theory.js` parsing, harmonic analysis, key detection, recommenders
-- `js/core/audio.js` WebAudio utilities
-- `js/core/rhythm.js` rhythm-scoring engine
-- `tests/theory.test.mjs` parser/theory regression tests
-
-## Quality checks
-
-```bash
-node --check app.js
-node tests/theory.test.mjs
-```
+- `index.html` UI layout and feature panels
+- `styles.css` theme, responsive design, and component styling
+- `app.js` feature orchestration and UI interactions
+- `js/core/constants.js` shared music constants and mappings
+- `js/core/theory.js` parsing, harmony analysis, and recommendation logic
+- `js/core/audio.js` WebAudio helpers
+- `js/core/rhythm.js` rhythm scoring logic
+- `tests/theory.test.mjs` theory/parser regression tests
 
 ## Notes
 
-- Progress/weakness data is stored in browser localStorage.
-- Audio starts after user interaction because of browser autoplay policies.
+- User progress is stored in browser `localStorage`.
+- Audio playback requires user interaction first due browser autoplay policies.
