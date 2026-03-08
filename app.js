@@ -148,6 +148,7 @@ function bootstrap() {
   bindRiffGenerator();
   bindScaleRecommender();
   bindRhythmTrainer();
+  bindInterfaceExperience();
 
   renderFretboardBase();
   renderCagedBoard();
@@ -951,4 +952,52 @@ function finishRhythmDrill() {
 
   dom.rhythmStatus.textContent = `Score: ${result.score}/100 | matched ${result.matched}, missed ${result.missed}, extra ${result.extra}, avg err ${Math.round(result.avgDeviation)}ms`;
   applySessionScore(Math.round(result.score / 20));
+}
+
+/* -----------------------------
+   UI Experience Layer
+----------------------------- */
+
+function bindInterfaceExperience() {
+  const filterWrap = byId("panelFilters");
+  const filterButtons = Array.from(document.querySelectorAll(".chip"));
+  const panels = Array.from(document.querySelectorAll(".panel"));
+  const toggleAtmosphere = byId("toggleAtmosphere");
+
+  if (filterWrap) {
+    filterWrap.addEventListener("click", (event) => {
+      const target = event.target.closest(".chip");
+      if (!target) return;
+
+      const filter = target.dataset.filter || "all";
+      filterButtons.forEach((button) => {
+        button.classList.toggle("is-active", button === target);
+      });
+
+      panels.forEach((panel) => {
+        const panelGroup = panel.dataset.group || "analysis";
+        const show = filter === "all" || panelGroup === filter;
+        panel.classList.toggle("is-hidden", !show);
+      });
+    });
+  }
+
+  panels.forEach((panel) => {
+    const spotlightOn = () => panel.classList.add("is-spotlit");
+    const spotlightOff = () => panel.classList.remove("is-spotlit");
+
+    panel.addEventListener("mouseenter", spotlightOn);
+    panel.addEventListener("mouseleave", spotlightOff);
+    panel.addEventListener("focusin", spotlightOn);
+    panel.addEventListener("focusout", spotlightOff);
+  });
+
+  if (toggleAtmosphere) {
+    document.body.dataset.atmosphere = "on";
+    toggleAtmosphere.addEventListener("click", () => {
+      const current = document.body.dataset.atmosphere === "off" ? "on" : "off";
+      document.body.dataset.atmosphere = current;
+      toggleAtmosphere.textContent = `Atmosphere: ${current === "on" ? "On" : "Off"}`;
+    });
+  }
 }
