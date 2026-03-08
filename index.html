@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FretLab: all-in-one guitar and music theory app with ear training, progression analysis, riff generation, and rhythm drills."
+    />
+    <title>FretLab - Guitar Theory Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-layer" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="eyebrow">Integrated Music Theory Toolkit</p>
+      <h1>FretLab</h1>
+      <p class="subtitle">
+        One app for training your ear, mapping the neck, generating riffs, and understanding why your lines work.
+      </p>
+      <div class="hero-stats" aria-live="polite">
+        <span id="streakBadge">Streak: 0</span>
+        <span id="sessionBadge">Session Score: 0</span>
+        <span id="focusBadge">Focus: Balanced</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel" id="panel-fretboard">
+        <h2>1) Fretboard Trainer</h2>
+        <div class="row">
+          <label for="challengeType"
+            >Challenge
+            <select id="challengeType">
+              <option value="note">Find Note</option>
+              <option value="interval">Find Interval</option>
+              <option value="chordTone">Find Chord Tone</option>
+            </select>
+          </label>
+          <button type="button" id="startTrainer">Start 60s Round</button>
+        </div>
+        <p id="trainerPrompt" class="prompt" role="status" aria-live="polite">Press start to begin.</p>
+        <p class="mini">
+          Time: <span id="trainerTime">60</span>s | Score: <span id="trainerScore">0</span> | Streak:
+          <span id="trainerStreak">0</span>
+        </p>
+        <div id="fretboardGrid" class="fretboard" aria-label="Interactive fretboard"></div>
+      </section>
+
+      <section class="panel" id="panel-progression">
+        <h2>2) Chord Progression Builder + Explainer</h2>
+        <div class="row">
+          <label for="progKey"
+            >Key
+            <select id="progKey"></select>
+          </label>
+          <label for="progMood"
+            >Mood
+            <select id="progMood">
+              <option value="uplifting">Uplifting</option>
+              <option value="moody">Moody</option>
+              <option value="jazzy">Jazzy</option>
+              <option value="cinematic">Cinematic</option>
+            </select>
+          </label>
+          <button type="button" id="buildProgression">Generate</button>
+        </div>
+        <p id="progressionOutput" class="output" role="status" aria-live="polite"></p>
+        <p id="progressionExplain" class="mini" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" id="panel-solo">
+        <h2>3) "Why This Solo Works" Analyzer</h2>
+        <label for="soloKey"
+          >Song Key
+          <select id="soloKey"></select>
+        </label>
+        <label for="soloProg"
+          >Progression (space-separated chords)
+          <input id="soloProg" value="Am F C G" />
+        </label>
+        <label for="soloNotes"
+          >Solo Notes (space-separated note names)
+          <input id="soloNotes" value="A C D E G A C B A G E" />
+        </label>
+        <label for="soloRhythm"
+          >Rhythm Pattern (optional, like 1/8 1/8 1/4)
+          <input id="soloRhythm" value="1/8 1/8 1/4 1/8 1/8 1/4" />
+        </label>
+        <button type="button" id="analyzeSolo">Analyze Phrase</button>
+        <div id="soloResult" class="output" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="panel-ear">
+        <h2>4) Ear Training for Guitarists</h2>
+        <div class="row">
+          <label for="earMode"
+            >Mode
+            <select id="earMode">
+              <option value="interval">Interval Drill</option>
+              <option value="quality">Chord Quality Drill</option>
+            </select>
+          </label>
+          <button type="button" id="earNew">New Prompt</button>
+          <button type="button" id="earPlay">Play</button>
+        </div>
+        <p id="earPrompt" class="prompt" role="status" aria-live="polite">Generate a prompt to start.</p>
+        <div id="earChoices" class="choices"></div>
+        <p id="earFeedback" class="mini" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" id="panel-caged">
+        <h2>5) CAGED + Triads Visualizer</h2>
+        <div class="row">
+          <label for="cagedKey"
+            >Key
+            <select id="cagedKey"></select>
+          </label>
+          <label for="cagedShape"
+            >Shape
+            <select id="cagedShape">
+              <option value="C">C</option>
+              <option value="A">A</option>
+              <option value="G">G</option>
+              <option value="E">E</option>
+              <option value="D">D</option>
+            </select>
+          </label>
+          <label for="triadType"
+            >Triad
+            <select id="triadType">
+              <option value="maj">Major</option>
+              <option value="min">Minor</option>
+              <option value="dim">Diminished</option>
+            </select>
+          </label>
+          <button type="button" id="renderCaged">Render</button>
+        </div>
+        <div id="cagedBoard" class="fretboard" aria-label="CAGED view"></div>
+        <p id="cagedNote" class="mini" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" id="panel-practice">
+        <h2>6) Practice Planner with Smart Reps</h2>
+        <div class="row">
+          <label for="practiceMinutes"
+            >Minutes
+            <input id="practiceMinutes" type="number" min="10" max="180" value="45" />
+          </label>
+          <label for="practiceLevel"
+            >Level
+            <select id="practiceLevel">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate" selected>Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </label>
+          <button type="button" id="generatePractice">Generate Plan</button>
+        </div>
+        <div id="practicePlan" class="list" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="panel-song">
+        <h2>7) Song-to-Theory Breakdown</h2>
+        <label for="songChords"
+          >Paste Chords
+          <input id="songChords" value="Em C G D" />
+        </label>
+        <button type="button" id="analyzeSong">Break Down Song</button>
+        <div id="songResult" class="output" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="panel-riff">
+        <h2>8) Riff Generator + Tab Export</h2>
+        <div class="row">
+          <label for="riffKey"
+            >Key
+            <select id="riffKey"></select>
+          </label>
+          <label for="riffScale"
+            >Scale
+            <select id="riffScale">
+              <option value="minorPent">Minor Pentatonic</option>
+              <option value="majorPent">Major Pentatonic</option>
+              <option value="dorian">Dorian</option>
+              <option value="phrygian">Phrygian</option>
+            </select>
+          </label>
+          <label for="riffFeel"
+            >Feel
+            <select id="riffFeel">
+              <option value="straight">Straight 8ths</option>
+              <option value="swing">Swing</option>
+              <option value="syncopated">Syncopated</option>
+            </select>
+          </label>
+          <label for="riffDifficulty"
+            >Difficulty
+            <select id="riffDifficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <button type="button" id="generateRiff">Generate Riff</button>
+          <button type="button" id="playGroove">Play Backing Groove</button>
+          <button type="button" id="exportTab">Export Tab</button>
+        </div>
+        <pre id="riffTab" class="tab" role="status" aria-live="polite"></pre>
+      </section>
+
+      <section class="panel" id="panel-scale-rec">
+        <h2>9) Chord-to-Scale Recommender</h2>
+        <label for="scaleProg"
+          >Progression
+          <input id="scaleProg" value="Dm7 G7 Cmaj7 Am7" />
+        </label>
+        <button type="button" id="recommendScales">Recommend Scales</button>
+        <div id="scaleResult" class="output" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="panel-rhythm">
+        <h2>10) Rhythm Reading + Groove Trainer</h2>
+        <div class="row">
+          <label for="rhythmBpm"
+            >BPM
+            <input id="rhythmBpm" type="number" value="90" min="50" max="180" />
+          </label>
+          <label for="rhythmDiff"
+            >Difficulty
+            <select id="rhythmDiff">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+          <button type="button" id="startRhythm">Start Drill</button>
+          <button type="button" id="tapRhythm">Tap</button>
+        </div>
+        <p id="rhythmPattern" class="prompt" role="status" aria-live="polite">Pattern: -</p>
+        <p id="rhythmStatus" class="mini" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built as an all-in-one guitar and theory sandbox. Progress is stored locally in your browser.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
